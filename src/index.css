@@ -172,3 +172,70 @@
     display: none;
   }
 }
+
+/* ---- Mouse-reactive effects (enabled by PointerEffects on fine pointers only) ---- */
+.cursor-ring,
+.cursor-dot {
+  display: none;
+}
+.fx-pointer .cursor-ring,
+.fx-pointer .cursor-dot {
+  display: block;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+.fx-pointer .cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid rgb(99 102 241 / 0.7);
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, background-color 0.25s ease;
+}
+.fx-pointer .cursor-ring.is-hover {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background-color: rgb(99 102 241 / 0.12);
+}
+.fx-pointer .cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: rgb(99 102 241);
+}
+.fx-pointer .card,
+.fx-pointer .card-link {
+  position: relative;
+}
+.fx-pointer .card::before,
+.fx-pointer .card-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(99 102 241 / 0.16), transparent 70%);
+}
+.fx-pointer .card:hover::before,
+.fx-pointer .card-link:hover::before {
+  opacity: 1;
+}
+.fx-pointer .card-link {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.3s;
+}
+.fx-pointer .card-link:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) !important;
+}
+.fx-pointer .btn-primary,
+.fx-pointer .btn-ghost {
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}

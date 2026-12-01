@@ -5,6 +5,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import AmbientBackground from './components/AmbientBackground';
 import ScrollProgress from './components/ScrollProgress';
+import PointerEffects from './components/PointerEffects';
 import PageTransition from './components/PageTransition';
 import Home from './pages/Home';
 import Services from './pages/Services';
@@ -56,6 +57,7 @@ export default function App() {
         <ScrollManager />
         <ScrollProgress />
         <AmbientBackground />
+        <PointerEffects />
         <div className="min-h-screen text-neutral-900 dark:text-neutral-100">
           <a
             href="#main"

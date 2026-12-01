@@ -9,7 +9,7 @@ export default function PageHeader({ eyebrow, title, children, className = 'max-
       : {
           initial: { opacity: 0, y: 18 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay, ease: 'easeOut' },
+          transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
         };
   return (
     <header className={`relative ${className}`}>
@@ -27,7 +27,7 @@ export default function PageHeader({ eyebrow, title, children, className = 'max-
           className="mt-5 block h-1 w-24 origin-left rounded-full bg-gradient-to-r from-primary-500 to-violet-500"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 0.7, delay: 0.3, ease: 'easeOut' }}
+          transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         />
       )}
       {children && (
