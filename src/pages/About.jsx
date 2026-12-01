@@ -118,7 +118,7 @@ export default function About() {
 
       <section>
         <Reveal>
-          <h2 className="text-2xl font-bold sm:text-3xl">Skills</h2>
+          <h2 className="text-fluid-h2 font-bold">Skills</h2>
         </Reveal>
         <Stagger className="mt-6 grid gap-4 md:grid-cols-2">
           {SKILLS.map((g) => (
@@ -143,7 +143,7 @@ export default function About() {
 
       <section>
         <Reveal>
-          <h2 className="text-2xl font-bold sm:text-3xl">Experience</h2>
+          <h2 className="text-fluid-h2 font-bold">Experience</h2>
         </Reveal>
         <div className="relative mt-6 pl-8">
           {reduce ? (
@@ -187,7 +187,7 @@ export default function About() {
 
       <section>
         <Reveal>
-          <h2 className="text-2xl font-bold sm:text-3xl">Education</h2>
+          <h2 className="text-fluid-h2 font-bold">Education</h2>
         </Reveal>
         <Stagger as="ul" className="mt-6 grid gap-4 sm:grid-cols-2">
           {EDUCATION.map(([deg, school, years]) => (

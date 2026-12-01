@@ -87,7 +87,7 @@ export default function Home() {
 
       <Reveal>
         <section className="animated-gradient relative overflow-hidden rounded-3xl p-8 text-center text-white sm:p-12">
-          <h2 className="text-2xl font-bold sm:text-3xl">Have a page that needs to bring in inquiries?</h2>
+          <h2 className="text-fluid-h2 font-bold">Have a page that needs to bring in inquiries?</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/90">{SITE.availability}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link

@@ -137,7 +137,7 @@ export default function Services() {
 
       <Reveal>
         <section className="animated-gradient rounded-3xl p-8 text-center text-white">
-          <h2 className="text-2xl font-bold">Not sure which fits?</h2>
+          <h2 className="text-fluid-h2 font-bold">Not sure which fits?</h2>
           <p className="mx-auto mt-2 max-w-xl text-white/90">
             Send one representative screen or page and your target date. I’ll tell you what I’d build first.
           </p>

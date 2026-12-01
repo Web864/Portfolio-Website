@@ -16,7 +16,7 @@ export default function PageHeader({ eyebrow, title, children, className = 'max-
       <motion.p className="eyebrow" {...fade(0)}>
         {eyebrow}
       </motion.p>
-      <motion.h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl" {...fade(0.1)}>
+      <motion.h1 className="mt-3 text-fluid-h1 font-bold" {...fade(0.1)}>
         {title}
       </motion.h1>
       {reduce ? (
@@ -31,7 +31,7 @@ export default function PageHeader({ eyebrow, title, children, className = 'max-
         />
       )}
       {children && (
-        <motion.div className="mt-5 text-lg text-neutral-600 dark:text-neutral-300" {...fade(0.25)}>
+        <motion.div className="mt-5 text-lead text-neutral-600 dark:text-neutral-300" {...fade(0.25)}>
           {children}
         </motion.div>
       )}

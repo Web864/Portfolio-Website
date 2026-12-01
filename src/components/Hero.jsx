@@ -60,10 +60,10 @@ export default function Hero() {
           <motion.p className="eyebrow" {...rise(0)}>
             {SITE.role}
           </motion.p>
-          <motion.h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl" {...rise(0.1)}>
+          <motion.h1 className="mt-4 text-fluid-h1 font-bold" {...rise(0.1)}>
             Websites that turn visitors into <span className="gradient-text">real inquiries.</span>
           </motion.h1>
-          <motion.p className="mt-5 max-w-xl text-lg text-neutral-600 dark:text-neutral-300" {...rise(0.2)}>
+          <motion.p className="mt-5 max-w-xl text-lead text-neutral-600 dark:text-neutral-300" {...rise(0.2)}>
             I’m {SITE.name}. I build responsive React, Next.js and Laravel applications with PostgreSQL, from a
             Figma handoff to a form that actually reaches your inbox.
           </motion.p>

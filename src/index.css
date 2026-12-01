@@ -10,9 +10,41 @@
   .grid > * {
     min-width: 0;
   }
+  html {
+    font-size: 100%; /* respect the user's browser font size; everything below is rem-based */
+  }
   body {
-    @apply bg-white text-neutral-900 antialiased dark:bg-ink dark:text-neutral-100;
+    @apply bg-white text-neutral-900 antialiased dark:bg-ink dark:text-neutral-200;
     font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 1rem; /* 16px body */
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h3, h4 {
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  p, li {
+    text-wrap: pretty;
+  }
+  p {
+    max-width: 68ch; /* 45-75 characters per line */
+  }
+  /* 16px form text prevents iOS zoom-on-focus */
+  input, textarea, select {
+    font-size: 1rem;
+  }
+  /* Light text on dark looks heavier, so step bold weights down one notch in dark mode */
+  .dark .font-bold {
+    font-weight: 600;
+  }
+  .dark h1, .dark h2 {
+    font-weight: 600;
   }
   :focus-visible {
     outline: 2px solid theme('colors.primary.500');
@@ -242,4 +274,18 @@
 .fx-pointer .btn-ghost {
   transform: translate(var(--tx, 0px), var(--ty, 0px)) !important;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Fluid heading sizes: rem-based clamp() so browser text scaling still works */
+@layer utilities {
+  .text-fluid-h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem);
+  }
+  .text-fluid-h2 {
+    font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+  }
+  .text-lead {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.6;
+  }
 }
