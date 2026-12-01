@@ -6,6 +6,10 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Let grid children shrink instead of stretching their column on narrow screens */
+  .grid > * {
+    min-width: 0;
+  }
   body {
     @apply bg-white text-neutral-900 antialiased dark:bg-ink dark:text-neutral-100;
     font-family: 'Poppins', system-ui, sans-serif;

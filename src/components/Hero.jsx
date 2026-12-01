@@ -55,7 +55,7 @@ export default function Hero() {
       <div className="hero-blob -left-16 -top-20 -z-10 h-72 w-72 bg-primary-500" aria-hidden="true" />
       <div className="hero-blob -bottom-24 right-0 -z-10 h-80 w-80 bg-violet-500" style={{ animationDelay: '-6s' }} aria-hidden="true" />
 
-      <div className="grid items-center gap-14 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
         <div>
           <motion.p className="eyebrow" {...rise(0)}>
             {SITE.role}
