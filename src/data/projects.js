@@ -1,80 +1,96 @@
 // src/data/projects.js
-
+// `images` may be omitted: the card then shows a text placeholder.
+// `demo` is the live site, `demoLabel` its button text, `github` the public repo.
 import ProspectAIImg from "../Images/ProspectAI.jpg";
-import ExpenceTrackerImg from "../Images/Expence-Tracker.png";
-
-// E-Commerce multiple images
-import EcommerceImg from "../Images/E-commerce..png";
-import EcommerceImg1 from "../Images/E-commerce -3.png";
-import EcommerceImg2 from "../Images/E-commerce -2.png";
-import EcommerceImg3 from "../Images/E-commerce -1.png";
-
-// Quiz App images
-import QuizImg from "../Images/Quize.png";
-
-// Oprolex Portfolio images
-import OprolexImg from "../Images/Oprolex.png";
-import OprolexImg1 from "../Images/Oprolex-1.png";
-import OprolexImg2 from "../Images/Oprolex-2.png";
-
-// Calculator images
-import CalculatorImg from "../Images/Calculator.png";
-import CalculatorImg1 from "../Images/Calculator-1.png";
+import NutriAIImg from "../Images/NutriAI.jpg";
+import ContenvraImg from "../Images/Contenvra.png";
+import LittleGeniusImg from "../Images/LittleGenius.png";
+import EstateImg from "../Images/Estate.jpg";
 
 const projects = [
   {
-    id: 0,
+    id: 1,
     title: "ProspectAI",
-    description: "Website intelligence for B2B prospecting: turn a business website into evidence-based signals and an outreach angle for freelancers, agencies, consultants and sales teams.",
+    description:
+      "Website audit tool for client prospecting: audits a prospect's website, scores the sales opportunity with transparent rules and drafts a pitch from the evidence.",
     images: [ProspectAIImg],
-    tags: ["B2B Prospecting", "Website Analysis", "AI"],
+    tags: ["Web app", "AI", "Website audit"],
     demo: "https://prospectai-umber.vercel.app/",
     demoLabel: "Live",
-  },
-  {
-    id: 1,
-    title: "Expense Tracker",
-    description: "Track your expenses with a clean UI and persistent storage.",
-    images: [ExpenceTrackerImg],
-    tags: ["React", "Tailwindcss"],
-    github: "https://github.com/Web864/expense-tracker-fixed.git",
-    demo: "https://www.linkedin.com/posts/rabia-naz-01263b339_expensetracker-reactjs-tailwindcss-activity-7367097621808615424-b7sH?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFT9VU4BohBhiDIYcVyO05SS9pxtbeAg3jM",
+    github: "https://github.com/Web864/prospectai",
   },
   {
     id: 2,
-    title: "E-Commerce Website",
-    description: "A fully responsive e-commerce site with product pages, cart, and checkout.",
-    images: [EcommerceImg, EcommerceImg1, EcommerceImg2, EcommerceImg3],
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Web864/e-commerce-website.git",
-    demo: "https://www.linkedin.com/posts/rabia-naz-01263b339_portfolioproject-webdevjourney-developershowcase-activity-7367090597876219904-QCvV?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFT9VU4BohBhiDIYcVyO05SS9pxtbeAg3jM",
+    title: "NutriAI",
+    description:
+      "AI meal planner, calorie tracker and fitness coach built around the food people actually eat, with meal analysis from text or a photo.",
+    images: [NutriAIImg],
+    tags: ["React", "TypeScript", "Supabase"],
+    demo: "https://nutriai-cyan.vercel.app/",
+    demoLabel: "Live",
+    github: "https://github.com/Web864/Nuterai",
   },
   {
     id: 3,
-    title: "Quiz App",
-    description: "An interactive quiz app with score tracking and timer. Built with React, React Router, and Context API.",
-    images: [QuizImg],
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Web864/quiz-app-with-score-and-timer.git",
-    demo: "https://www.linkedin.com/posts/rabia-naz-01263b339_javascriptprojects-webdevelopment-frontenddevelopment-activity-7367093342708441088-tDVf?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFT9VU4BohBhiDIYcVyO05SS9pxtbeAg3jM",
+    title: "Contenvra",
+    description:
+      "AI content workspace with a five-step Content Studio, video storyboards and structured visuals. The image shows the approved Creative Studio design; video production and publishing are simulated.",
+    images: [ContenvraImg],
+    tags: ["Next.js", "PostgreSQL", "Better Auth"],
   },
   {
     id: 4,
-    title: "Oprolex Portfolio",
-    description: "My personal portfolio showcasing projects, skills, and contact form. Built with React, Tailwind, and Framer Motion.",
-    images: [OprolexImg, OprolexImg1, OprolexImg2],
-    tags: ["HTML", "CSS"],
-    github: "https://github.com/Web864/Fisrt-Website.git",
-    demo: "https://www.linkedin.com/posts/rabia-naz-01263b339_firstproject-oprolex-htmlcss-activity-7367093645616889857-gGOg?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFT9VU4BohBhiDIYcVyO05SS9pxtbeAg3jM",
+    title: "Little Genius Adventure",
+    description:
+      "Preschool learning app for young children and schools, with a friendly guide character, parent area and a PostgreSQL-backed API.",
+    images: [LittleGeniusImg],
+    tags: ["Vite", "Node.js", "PostgreSQL"],
+    github: "https://github.com/Web864/Little-genius",
   },
   {
     id: 5,
-    title: "Calculator with History",
-    description: "A simple calculator app with history functionality. Built with HTML, CSS, and JavaScript.",
-    images: [CalculatorImg, CalculatorImg1],
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Web864/calculator-with-History.git",
-    demo: "https://www.linkedin.com/posts/rabia-naz-01263b339_javascriptprojects-webdevelopment-htmlcssjs-activity-7367092920056745984-tCOW?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFT9VU4BohBhiDIYcVyO05SS9pxtbeAg3jM",
+    title: "Small Business Command Center",
+    description:
+      "Application for managing small-business operations: orders, products, customers, expenses and pricing.",
+    tags: ["React", "Laravel", "PostgreSQL"],
+    github: "https://github.com/Web864/Small-Business-Command-Center",
+  },
+  {
+    id: 6,
+    title: "CoParent Expense Manager",
+    description:
+      "Shared expense manager for two co-parents, with workspaces, invitations and account security features.",
+    tags: ["Node.js", "PostgreSQL"],
+    github: "https://github.com/Web864/Co-Parent-Expense-Manager",
+  },
+  {
+    id: 7,
+    title: "WeatherNow",
+    description: "Weather web app built with React, Vite and Tailwind CSS.",
+    tags: ["React", "Vite", "Tailwind CSS"],
+    github: "https://github.com/Web864/weathernow-app",
+  },
+  {
+    id: 8,
+    title: "Remote Ready",
+    description: "Web app built with React, Vite and Tailwind CSS.",
+    tags: ["React", "Vite", "Tailwind CSS"],
+    github: "https://github.com/Web864/remote-ready",
+  },
+  {
+    id: 9,
+    title: "E-commerce with React",
+    description: "E-commerce project built in React, including an admin panel.",
+    tags: ["React"],
+    github: "https://github.com/Web864/Ecommerce-with-React-js",
+  },
+  {
+    id: 10,
+    title: "Estate",
+    description: "Real estate business landing page built with HTML and CSS.",
+    images: [EstateImg],
+    tags: ["HTML", "CSS"],
+    github: "https://github.com/Web864/Estate",
   },
 ];
 

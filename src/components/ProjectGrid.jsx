@@ -36,22 +36,31 @@ export default function ProjectGrid({ limit }) {
     <>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((project) => {
-          const images = project.images || [project.image];
+          const images = project.images || [];
           return (
             <li key={project.id} className="card-link flex flex-col overflow-hidden !p-0">
-              <button
-                type="button"
-                onClick={() => openModal(images, 0)}
-                className="group block overflow-hidden"
-                aria-label={`View ${project.title} screenshots`}
-              >
-                <img
-                  src={images[0]}
-                  alt={`${project.title} screenshot`}
-                  loading="lazy"
-                  className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </button>
+              {images.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => openModal(images, 0)}
+                  className="group block overflow-hidden"
+                  aria-label={`View ${project.title} screenshots`}
+                >
+                  <img
+                    src={images[0]}
+                    alt={`${project.title} screenshot`}
+                    loading="lazy"
+                    className="h-48 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  />
+                </button>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="flex h-48 items-center justify-center bg-gradient-to-br from-primary-600/15 to-violet-500/15 text-5xl font-bold text-primary-600/60 dark:text-primary-300/60"
+                >
+                  {project.title.charAt(0)}
+                </div>
+              )}
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-semibold">{project.title}</h3>
                 <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{project.description}</p>
