@@ -1,26 +1,19 @@
 {
   "files": {
-    "main.css": "/Portfolio-Website/static/css/main.8b5dcc43.css",
-    "main.js": "/Portfolio-Website/static/js/main.6ea7375e.js",
-    "static/media/Oprolex.png": "/Portfolio-Website/static/media/Oprolex.fe52e3131af5f9470af7.png",
-    "static/media/E-commerce..png": "/Portfolio-Website/static/media/E-commerce..fdb48a4471162cfeefeb.png",
-    "static/media/E-commerce -2.png": "/Portfolio-Website/static/media/E-commerce -2.a0b4aa7eee5b9a274c88.png",
+    "main.css": "/Portfolio-Website/static/css/main.83c2b0c7.css",
+    "main.js": "/Portfolio-Website/static/js/main.83050c5c.js",
     "static/media/Home.jpeg": "/Portfolio-Website/static/media/Home.7ea8de8f1aa138ba8670.jpeg",
-    "static/media/Oprolex-1.png": "/Portfolio-Website/static/media/Oprolex-1.e366584e2b483febf1f7.png",
-    "static/media/E-commerce -1.png": "/Portfolio-Website/static/media/E-commerce -1.b5d48640e9a62f83451a.png",
-    "static/media/E-commerce -3.png": "/Portfolio-Website/static/media/E-commerce -3.4738f77773491b223d18.png",
-    "static/media/Calculator-1.png": "/Portfolio-Website/static/media/Calculator-1.cf3bfb30653911c1faf6.png",
-    "static/media/Calculator.png": "/Portfolio-Website/static/media/Calculator.f1b59398b251d9c578c9.png",
-    "static/media/Oprolex-2.png": "/Portfolio-Website/static/media/Oprolex-2.82b42eae2456ccb1a5a1.png",
-    "static/media/Expence-Tracker.png": "/Portfolio-Website/static/media/Expence-Tracker.a86e40dbef258fbecfa8.png",
-    "static/media/ProspectAI.jpg": "/Portfolio-Website/static/media/ProspectAI.4c7fad13262e1bf9fd7f.jpg",
-    "static/media/Quize.png": "/Portfolio-Website/static/media/Quize.4826306268446c9795c1.png",
+    "static/media/Contenvra.png": "/Portfolio-Website/static/media/Contenvra.5b2f2325ffd44045ff88.png",
+    "static/media/Estate.jpg": "/Portfolio-Website/static/media/Estate.63f81a49f332deaa4ad4.jpg",
+    "static/media/NutriAI.jpg": "/Portfolio-Website/static/media/NutriAI.24da7ad7abcddb128deb.jpg",
+    "static/media/ProspectAI.jpg": "/Portfolio-Website/static/media/ProspectAI.2b8079fb131759b4e4c9.jpg",
+    "static/media/LittleGenius.png": "/Portfolio-Website/static/media/LittleGenius.a99f8cf8712ab736cdee.png",
     "index.html": "/Portfolio-Website/index.html",
-    "main.8b5dcc43.css.map": "/Portfolio-Website/static/css/main.8b5dcc43.css.map",
-    "main.6ea7375e.js.map": "/Portfolio-Website/static/js/main.6ea7375e.js.map"
+    "main.83c2b0c7.css.map": "/Portfolio-Website/static/css/main.83c2b0c7.css.map",
+    "main.83050c5c.js.map": "/Portfolio-Website/static/js/main.83050c5c.js.map"
   },
   "entrypoints": [
-    "static/css/main.8b5dcc43.css",
-    "static/js/main.6ea7375e.js"
+    "static/css/main.83c2b0c7.css",
+    "static/js/main.83050c5c.js"
   ]
 }
