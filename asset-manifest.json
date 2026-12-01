@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/Portfolio-Website/static/css/main.896f6e51.css",
-    "main.js": "/Portfolio-Website/static/js/main.7d6a7c59.js",
+    "main.css": "/Portfolio-Website/static/css/main.8b5dcc43.css",
+    "main.js": "/Portfolio-Website/static/js/main.6ea7375e.js",
     "static/media/Oprolex.png": "/Portfolio-Website/static/media/Oprolex.fe52e3131af5f9470af7.png",
     "static/media/E-commerce..png": "/Portfolio-Website/static/media/E-commerce..fdb48a4471162cfeefeb.png",
     "static/media/E-commerce -2.png": "/Portfolio-Website/static/media/E-commerce -2.a0b4aa7eee5b9a274c88.png",
@@ -13,13 +13,14 @@
     "static/media/Calculator.png": "/Portfolio-Website/static/media/Calculator.f1b59398b251d9c578c9.png",
     "static/media/Oprolex-2.png": "/Portfolio-Website/static/media/Oprolex-2.82b42eae2456ccb1a5a1.png",
     "static/media/Expence-Tracker.png": "/Portfolio-Website/static/media/Expence-Tracker.a86e40dbef258fbecfa8.png",
+    "static/media/ProspectAI.jpg": "/Portfolio-Website/static/media/ProspectAI.4c7fad13262e1bf9fd7f.jpg",
     "static/media/Quize.png": "/Portfolio-Website/static/media/Quize.4826306268446c9795c1.png",
     "index.html": "/Portfolio-Website/index.html",
-    "main.896f6e51.css.map": "/Portfolio-Website/static/css/main.896f6e51.css.map",
-    "main.7d6a7c59.js.map": "/Portfolio-Website/static/js/main.7d6a7c59.js.map"
+    "main.8b5dcc43.css.map": "/Portfolio-Website/static/css/main.8b5dcc43.css.map",
+    "main.6ea7375e.js.map": "/Portfolio-Website/static/js/main.6ea7375e.js.map"
   },
   "entrypoints": [
-    "static/css/main.896f6e51.css",
-    "static/js/main.7d6a7c59.js"
+    "static/css/main.8b5dcc43.css",
+    "static/js/main.6ea7375e.js"
   ]
 }
