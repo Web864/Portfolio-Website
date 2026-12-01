@@ -1,8 +1,8 @@
 [
   {
     "path": "/",
-    "title": "Rabia Naz | React & Next.js Developer for Hire",
-    "description": "Freelance React and Next.js developer building responsive business websites, SaaS dashboards and MVP frontends. Figma-to-code, API integration, remote."
+    "title": "Rabia Naz | Frontend & Full Stack Developer | React, Laravel",
+    "description": "Frontend / Full Stack Developer building responsive React, Next.js and Laravel apps: business websites, dashboards and MVPs. Based in Lahore / Faisalabad, Pakistan."
   },
   {
     "path": "/services",
@@ -21,7 +21,7 @@
   },
   {
     "path": "/contact",
-    "title": "Contact Rabia Naz | Hire a React Developer",
+    "title": "Contact Rabia Naz | Hire a Frontend / Full Stack Developer",
     "description": "Email, LinkedIn or send a message to discuss a React or Next.js project, Figma handoff or MVP frontend. Open to remote and freelance work."
   }
 ]

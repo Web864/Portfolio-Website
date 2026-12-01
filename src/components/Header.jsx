@@ -53,7 +53,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="hidden rounded-full border border-neutral-200 px-3.5 py-2 text-sm font-medium transition hover:border-primary-500 hover:text-primary-600 dark:border-neutral-800 dark:hover:border-primary-400 sm:inline-flex"
           >
-            Resume
+            CV
           </a>
           <ThemeToggle />
           <button
@@ -92,7 +92,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="py-2.5 text-base text-neutral-600 dark:text-neutral-300"
           >
-            Resume
+            CV
           </a>
         </nav>
       )}

@@ -1,6 +1,7 @@
 // src/data/projects.js
 // `images` may be omitted: the card then shows a text placeholder.
-// `demo` is the live site, `demoLabel` its button text, `github` the public repo.
+// `demo` is the live site, `demoLabel` its button text, `github` the public repo,
+// `status` an optional badge such as "In development".
 import ProspectAIImg from "../Images/ProspectAI.jpg";
 import NutriAIImg from "../Images/NutriAI.jpg";
 import ContenvraImg from "../Images/Contenvra.png";
@@ -23,9 +24,9 @@ const projects = [
     id: 2,
     title: "NutriAI",
     description:
-      "AI meal planner, calorie tracker and fitness coach built around the food people actually eat, with meal analysis from text or a photo.",
+      "AI nutrition and fitness app: meal analysis, barcode scanning, recipes, workouts and coaching, built around the food people actually eat.",
     images: [NutriAIImg],
-    tags: ["React", "TypeScript", "Supabase"],
+    tags: ["TanStack Start", "React 19", "TypeScript", "Supabase", "Gemini API", "PWA", "Capacitor"],
     demo: "https://nutriai-cyan.vercel.app/",
     demoLabel: "Live",
     github: "https://github.com/Web864/Nuterai",
@@ -37,22 +38,29 @@ const projects = [
       "AI content workspace with a five-step Content Studio, video storyboards and structured visuals. The image shows the approved Creative Studio design; video production and publishing are simulated.",
     images: [ContenvraImg],
     tags: ["Next.js", "PostgreSQL", "Better Auth"],
+    status: "In development",
   },
   {
     id: 4,
     title: "Little Genius Adventure",
     description:
-      "Preschool learning app for young children and schools, with a friendly guide character, parent area and a PostgreSQL-backed API.",
+      "Interactive learning platform for kids with engaging content and activities, focused on usability and performance.",
     images: [LittleGeniusImg],
     tags: ["Vite", "Node.js", "PostgreSQL"],
+    status: "In development",
+    demo: "https://little-genius-adventure-2213to.v2.appdeploy.ai",
+    demoLabel: "Live",
     github: "https://github.com/Web864/Little-genius",
   },
   {
     id: 5,
     title: "Small Business Command Center",
     description:
-      "Application for managing small-business operations: orders, products, customers, expenses and pricing.",
+      "Web app for managing products, orders, customers, expenses and pricing, with a simple business dashboard.",
     tags: ["React", "Laravel", "PostgreSQL"],
+    status: "In development",
+    demo: "https://small-businessCommand-center-1enijh.v2.appdeploy.ai/#Customers",
+    demoLabel: "Live",
     github: "https://github.com/Web864/Small-Business-Command-Center",
   },
   {

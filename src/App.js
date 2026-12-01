@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import AmbientBackground from './components/AmbientBackground';
+import ScrollProgress from './components/ScrollProgress';
+import PageTransition from './components/PageTransition';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Projects from './pages/Projects';
@@ -26,13 +30,33 @@ function ScrollManager() {
   return null;
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <PageTransition key={location.pathname}>
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </PageTransition>
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
     <ThemeProvider>
-      {/* PUBLIC_URL is "/portfolio" in production builds (see "homepage" in package.json) */}
+      {/* PUBLIC_URL is "/Portfolio-Website" in production builds (see "homepage" in package.json) */}
       <Router basename={process.env.PUBLIC_URL || '/'}>
         <ScrollManager />
-        <div className="min-h-screen bg-white text-neutral-900 transition-colors dark:bg-ink dark:text-neutral-100">
+        <ScrollProgress />
+        <AmbientBackground />
+        <div className="min-h-screen text-neutral-900 dark:text-neutral-100">
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-white"
@@ -41,14 +65,7 @@ export default function App() {
           </a>
           <Header />
           <main id="main" className="container mx-auto px-4 py-10 sm:px-6 lg:px-8">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <AnimatedRoutes />
           </main>
           <Footer />
         </div>
