@@ -1,70 +1,36 @@
-# Getting Started with Create React App
+# Rabia Naz: portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React 18 + Tailwind CSS + Framer Motion + React Router, built with Create React App and hosted on GitHub Pages at <https://web864.github.io/portfolio/>.
 
-## Available Scripts
+## Routes
 
-In the project directory, you can run:
+| URL | Page |
+| --- | --- |
+| `/` | Home (animated hero, services, selected work) |
+| `/services` | Services (anchors per service) |
+| `/projects` | Projects (ProspectAI is the first card) |
+| `/about` | About, skills, experience |
+| `/contact` | Contact links and form |
 
-### `npm start`
+## Scripts
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm start          # dev server
+npm test           # tests
+npm run build      # production build + postbuild step
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+`postbuild` (`scripts/prerender-routes.js`) writes one HTML file per route with its own title, description and canonical tag, plus `404.html`, so direct links and refreshes work on GitHub Pages.
 
-### `npm test`
+## Editing content
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Contact details, LinkedIn and GitHub: `src/config/site.js`. Set `phone` (for example `+923001234567`) to show Call and WhatsApp buttons.
+- Page titles and meta descriptions: `src/config/routes.json` (also update `public/sitemap.xml` when adding a page).
+- Projects: `src/data/projects.js`.
+- Contact form: set `REACT_APP_FORM_ENDPOINT` (Formspree, Web3Forms or similar) to send messages to a form service. Without it, the form opens the visitor's email app with the message filled in.
+- If you move to a custom domain, change `homepage` in `package.json`, `SITE.url` in `src/config/site.js`, and the absolute URLs in `public/index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
-### `npm run build`
+## Deploy
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+`npm run build`, then publish the `build` folder to the `gh-pages` branch (for example with the `gh-pages` package).

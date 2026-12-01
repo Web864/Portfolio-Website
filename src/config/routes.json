@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/",
+    "title": "Rabia Naz | React & Next.js Developer for Hire",
+    "description": "Freelance React and Next.js developer building responsive business websites, SaaS dashboards and MVP frontends. Figma-to-code, API integration, remote."
+  },
+  {
+    "path": "/services",
+    "title": "React & Next.js Services: Figma to Code, MVPs | Rabia Naz",
+    "description": "Figma-to-React and Tailwind implementation, business websites, SaaS dashboards and MVP frontends with API integration for startups and agencies."
+  },
+  {
+    "path": "/projects",
+    "title": "React Projects & Case Studies | Rabia Naz",
+    "description": "Selected projects: ProspectAI, a B2B prospecting tool, plus React and Tailwind apps including an expense tracker, e-commerce site and quiz app."
+  },
+  {
+    "path": "/about",
+    "title": "About Rabia Naz | Frontend Developer in Faisalabad, Pakistan",
+    "description": "Computer Science graduate and frontend developer working with React, Next.js, TypeScript, Tailwind and Supabase, with an IT coordination background."
+  },
+  {
+    "path": "/contact",
+    "title": "Contact Rabia Naz | Hire a React Developer",
+    "description": "Email, LinkedIn or send a message to discuss a React or Next.js project, Figma handoff or MVP frontend. Open to remote and freelance work."
+  }
+]

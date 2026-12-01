@@ -1,75 +1,86 @@
-import React from "react";
-import "../App.css";
-import Projects from "./Projects"; 
-import HomeImg from "../Images/Home.jpeg";
+import { Link } from 'react-router-dom';
+import Seo from '../components/Seo';
+import Hero from '../components/Hero';
+import Reveal from '../components/Reveal';
+import SectionTitle from '../components/SectionTitle';
+import ProjectGrid from '../components/ProjectGrid';
+import { SITE } from '../config/site';
 
+const OFFERS = [
+  {
+    to: '/services#business-websites',
+    title: 'Business websites',
+    text: 'Responsive React and Next.js sites with a short path from visit to inquiry.',
+  },
+  {
+    to: '/services#figma-to-code',
+    title: 'Figma to code',
+    text: 'Approved designs built in React and Tailwind, reviewed in the browser with real content.',
+  },
+  {
+    to: '/services#dashboards-mvps',
+    title: 'Dashboards and MVPs',
+    text: 'Authentication screens, API integration and a first workflow a pilot customer can finish.',
+  },
+];
 
-function Home() {
+export default function Home() {
   return (
-    <div className="home">
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="hero-content">
-          <h1 className="hero-title">Hi, I’m Rabia 👩‍💻</h1>
-          <p className="hero-subtitle">
-            A passionate <span>Web Developer</span> building modern, responsive, and creative websites.
-          </p>
+    <div className="space-y-20">
+      <Seo path="/" />
+      <Hero />
 
-          {/* Button scrolls to Projects section */}
-          <a href="#projects" className="btn">
-            View My Work
-          </a>
-        </div>
-
-        {/* Hero Image */}
-        <div className="hero-image">
-          <img
-            src= {HomeImg}
-            alt="Rabia Web Developer"
-            className="animated-img"
+      <section>
+        <Reveal>
+          <SectionTitle
+            title="What I can build for you"
+            subtitle="React, Next.js, TypeScript, Tailwind CSS and Supabase, with the details that decide whether a site works."
           />
-        </div>
+        </Reveal>
+        <ul className="grid gap-5 md:grid-cols-3">
+          {OFFERS.map((o, i) => (
+            <li key={o.to}>
+              <Reveal delay={i * 0.08} className="h-full">
+                <Link to={o.to} className="card-link block h-full">
+                  <h3 className="text-lg font-semibold">{o.title}</h3>
+                  <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{o.text}</p>
+                  <span className="mt-4 inline-block text-sm font-medium text-primary-600 dark:text-primary-400">
+                    Learn more →
+                  </span>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* About Section */}
-      <section className="about">
-        <h2>About Me</h2>
-        <p>
-          I’m a dedicated and self-motivated web developer with a strong foundation
-          in <b>HTML, CSS, JavaScript, and React.js</b>. I love creating engaging
-          and user-friendly web applications that provide value and solve real-world
-          problems. My focus is on writing clean, efficient code and bringing ideas
-          to life through design and development.
+
+      <section>
+        <Reveal>
+          <SectionTitle title="Selected work" subtitle="A few recent projects with screenshots and source code." />
+        </Reveal>
+        <ProjectGrid limit={3} />
+        <p className="mt-6">
+          <Link to="/projects" className="font-medium text-primary-600 hover:underline dark:text-primary-400">
+            See all projects →
+          </Link>
         </p>
       </section>
 
-      {/* Skills Section */}
-       <section className="skills">
-        <h2>💡 My Skills</h2>
-        <div className="skills-grid">
-          <ul>
-            <li>⚡ <b>HTML / CSS / JavaScript / React.js</b></li>
-            <li>⚡ <b>Responsive Web Design</b></li>
-            <li>⚡ <b>MySQL / PHP (Basic)</b></li>
-            <li>⚡ <b>Git & GitHub</b></li>
-          </ul>
-          <ul>
-            <li>⚡ <b>MS Office & Documentation</b></li>
-            <li>⚡ <b>Computer Networking</b></li>
-            <li>⚡ <b>Hardware & Software Installation</b></li>
-            <li>⚡ <b>Troubleshooting & Technical Support</b></li>
-            <li>⚡ <b>Organizational & Problem-Solving Skills</b></li>
-          </ul>
+      <section className="rounded-3xl border border-neutral-200 p-8 text-center dark:border-neutral-800 sm:p-12">
+        <h2 className="text-2xl font-bold sm:text-3xl">Have a page that needs to bring in inquiries?</h2>
+        <p className="mx-auto mt-3 max-w-xl text-neutral-600 dark:text-neutral-400">
+          Send me the page that matters most and what you want visitors to do there.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link to="/contact" className="btn-primary">
+            Contact me
+          </Link>
+          <a href={`mailto:${SITE.email}`} className="btn-ghost">
+            Email directly
+          </a>
         </div>
-      </section>
-
-      {/* ✅ Projects Section (NOW USED) */}
-      <section id="projects" className="projects">
-        <h2>My Projects</h2>
-        <Projects /> {/* ✅ actually using Projects */}
       </section>
     </div>
   );
 }
-
-export default Home;

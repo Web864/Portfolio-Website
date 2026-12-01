@@ -1,40 +1,58 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import Services from './pages/Services';
 import Projects from './pages/Projects';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import { ThemeProvider } from './context/ThemeContext';
-import { Helmet } from 'react-helmet-async';
 
+// Scroll to the top on route change, or to the in-page anchor when there is a hash.
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
 
 export default function App() {
-return (
-    <>
-
-<ThemeProvider>
-<Router>
-<Helmet>
-<title>Rabia — Web Developer Portfolio</title>
-<meta name="description" content="Portfolio showcasing projects, skills, and experience in React, Node, and modern web development." />
-</Helmet>
-<div className="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 transition-colors">
-<Header />
-<main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-<Routes>
-<Route path="/" element={<Home />} />
-<Route path="/projects" element={<Projects />} />
-<Route path="/about" element={<About />} />
-<Route path="/contact" element={<Contact />} />
-<Route path="*" element={<NotFound />} />
-</Routes>
-</main>
-<Footer />
-</div>
-</Router>
-</ThemeProvider>
-</>
-);
+  return (
+    <ThemeProvider>
+      {/* PUBLIC_URL is "/portfolio" in production builds (see "homepage" in package.json) */}
+      <Router basename={process.env.PUBLIC_URL || '/'}>
+        <ScrollManager />
+        <div className="min-h-screen bg-white text-neutral-900 transition-colors dark:bg-ink dark:text-neutral-100">
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-white"
+          >
+            Skip to content
+          </a>
+          <Header />
+          <main id="main" className="container mx-auto px-4 py-10 sm:px-6 lg:px-8">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </ThemeProvider>
+  );
 }

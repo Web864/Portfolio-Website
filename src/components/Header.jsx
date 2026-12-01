@@ -1,71 +1,99 @@
-import { NavLink, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
-import React, { useState } from "react";
+import { publicPath } from '../config/site';
+
+export const NAV = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/services', label: 'Services' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
+];
 
 const navLink = ({ isActive }) =>
-  isActive
-    ? 'text-primary-600 dark:text-primary-400 font-semibold'
-    : 'text-neutral-600 dark:text-neutral-300 hover:text-primary-600 dark:hover:text-primary-400';
+  `rounded-md px-1 py-1 text-sm transition-colors ${
+    isActive
+      ? 'font-semibold text-primary-600 dark:text-primary-400'
+      : 'text-neutral-600 hover:text-primary-600 dark:text-neutral-300 dark:hover:text-primary-400'
+  }`;
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => setIsOpen(false), [location.pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setIsOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/80 dark:bg-neutral-950/80 backdrop-blur border-b border-neutral-100 dark:border-neutral-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        
-        {/* Logo */}
-        <Link to="/" className="font-bold text-lg">
-          My<span className="text-primary-600 dark:text-primary-400">-Portfolio</span>
+    <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white/80 backdrop-blur dark:border-neutral-900 dark:bg-ink/80">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="text-lg font-bold" aria-label="Rabia Naz, home">
+          Rabia<span className="text-primary-600 dark:text-primary-400"> Naz</span>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-6">
-          <NavLink to="/" className={navLink} end>Home</NavLink>
-          <NavLink to="/projects" className={navLink}>Projects</NavLink>
-          <NavLink to="/about" className={navLink}>About</NavLink>
-          <NavLink to="/contact" className={navLink}>Contact</NavLink>
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
+          {NAV.map((n) => (
+            <NavLink key={n.to} to={n.to} end={n.end} className={navLink}>
+              {n.label}
+            </NavLink>
+          ))}
         </nav>
 
-        {/* Right side */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
-            href="/resume.pdf"
+            href={publicPath('/resume.pdf')}
             target="_blank"
             rel="noopener noreferrer"
-            className="resume-link"
+            className="hidden rounded-full border border-neutral-200 px-3.5 py-2 text-sm font-medium transition hover:border-primary-500 hover:text-primary-600 dark:border-neutral-800 dark:hover:border-primary-400 sm:inline-flex"
           >
             Resume
           </a>
           <ThemeToggle />
-
-          {/* Mobile menu button */}
           <button
-            className="md:hidden p-2"
-            onClick={() => setIsOpen(!isOpen)}
+            type="button"
+            className="rounded-lg p-2 md:hidden"
+            onClick={() => setIsOpen((o) => !o)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
           >
-            {isOpen ? (
-              // Close icon (X)
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              {isOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              // Hamburger icon (☰)
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              ) : (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+              )}
+            </svg>
           </button>
         </div>
       </div>
 
-      {/* Mobile dropdown menu */}
       {isOpen && (
-        <nav className="md:hidden bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 px-4 py-3 flex flex-col gap-3">
-          <NavLink to="/" className={navLink} end onClick={() => setIsOpen(false)}>Home</NavLink>
-          <NavLink to="/projects" className={navLink} onClick={() => setIsOpen(false)}>Projects</NavLink>
-          <NavLink to="/about" className={navLink} onClick={() => setIsOpen(false)}>About</NavLink>
-          <NavLink to="/contact" className={navLink} onClick={() => setIsOpen(false)}>Contact</NavLink>
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="flex flex-col gap-1 border-t border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-ink md:hidden"
+        >
+          {NAV.map((n) => (
+            <NavLink key={n.to} to={n.to} end={n.end} className={(s) => `${navLink(s)} py-2.5 text-base`}>
+              {n.label}
+            </NavLink>
+          ))}
+          <a
+            href={publicPath('/resume.pdf')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-2.5 text-base text-neutral-600 dark:text-neutral-300"
+          >
+            Resume
+          </a>
         </nav>
       )}
     </header>

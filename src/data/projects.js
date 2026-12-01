@@ -1,5 +1,6 @@
 // src/data/projects.js
 
+import ProspectAIImg from "../Images/ProspectAI.jpg";
 import ExpenceTrackerImg from "../Images/Expence-Tracker.png";
 
 // E-Commerce multiple images
@@ -21,6 +22,15 @@ import CalculatorImg from "../Images/Calculator.png";
 import CalculatorImg1 from "../Images/Calculator-1.png";
 
 const projects = [
+  {
+    id: 0,
+    title: "ProspectAI",
+    description: "Website intelligence for B2B prospecting: turn a business website into evidence-based signals and an outreach angle for freelancers, agencies, consultants and sales teams.",
+    images: [ProspectAIImg],
+    tags: ["B2B Prospecting", "Website Analysis", "AI"],
+    demo: "https://prospectai-umber.vercel.app/",
+    demoLabel: "Live",
+  },
   {
     id: 1,
     title: "Expense Tracker",

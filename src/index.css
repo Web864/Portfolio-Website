@@ -2,9 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-neutral-900 antialiased dark:bg-ink dark:text-neutral-100;
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.primary.500');
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
 
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 transition duration-200 hover:-translate-y-0.5 hover:bg-primary-500 hover:shadow-primary-500/40 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-600 active:translate-y-0 dark:border-neutral-700 dark:hover:border-primary-400 dark:hover:text-primary-300;
+  }
+  .card {
+    @apply rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-200 dark:border-neutral-800 dark:bg-neutral-900/60;
+  }
+  .card-link {
+    @apply card hover:-translate-y-1 hover:border-primary-400 hover:shadow-lg dark:hover:border-primary-500;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 via-sky-400 to-violet-500 bg-clip-text text-transparent;
+  }
+}
 
-/* your global tweaks */
-html {
-scroll-behavior: smooth;
+/* Hero background + workflow animation */
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: blob-drift 14s ease-in-out infinite;
+}
+.hero-grid {
+  background-image: linear-gradient(to right, rgba(120, 130, 160, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 130, 160, 0.12) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+}
+.step-dot {
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+.step-pulse {
+  animation: step-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(30px, -24px, 0) scale(1.08);
+  }
+}
+@keyframes step-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(55, 151, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(55, 151, 246, 0);
+  }
+}
+
+/* Complete static presentation for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }
