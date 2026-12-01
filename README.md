@@ -1,6 +1,6 @@
 # Rabia Naz: portfolio
 
-React 18 + Tailwind CSS + Framer Motion + React Router, built with Create React App and hosted on GitHub Pages at <https://web864.github.io/portfolio/>.
+React 18 + Tailwind CSS + Framer Motion + React Router, built with Create React App and hosted on GitHub Pages at <https://web864.github.io/Portfolio-Website/>.
 
 ## Routes
 

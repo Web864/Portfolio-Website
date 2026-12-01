@@ -3,7 +3,7 @@
 export const SITE = {
   name: 'Rabia Naz',
   role: 'React & Next.js Developer',
-  url: 'https://web864.github.io/portfolio',
+  url: 'https://web864.github.io/Portfolio-Website',
   email: 'thelogic266@gmail.com',
   phone: '', // international format, e.g. '+923001234567'
   linkedin: 'https://www.linkedin.com/in/rabia-naz-frontend',

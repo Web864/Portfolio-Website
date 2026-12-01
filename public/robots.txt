@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://web864.github.io/portfolio/sitemap.xml
+Sitemap: https://web864.github.io/Portfolio-Website/sitemap.xml
