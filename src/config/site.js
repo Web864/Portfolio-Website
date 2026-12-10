@@ -9,7 +9,7 @@ export const SITE = {
   phone: '+923011231864',
   phoneDisplay: '0301-1231864',
   linkedin: 'https://www.linkedin.com/in/rabia-naz-frontend',
-  github: 'https://github.com/RabiaNaz864',
+  github: 'https://github.com/Web864',
   location: 'Lahore / Faisalabad, Pakistan',
   availability: 'Available for junior frontend or full-stack opportunities in Lahore / Faisalabad.',
   // Optional: set REACT_APP_FORM_ENDPOINT (Formspree, Web3Forms, etc.) to send the
