@@ -41,6 +41,16 @@ const projects = [
     status: "In development",
   },
   {
+    id: 11,
+    title: "Signalroom",
+    description:
+      "An AI-assisted personal frontend demonstration for a fictional client review product. The responsive landing page pairs original design frames with a Next.js implementation and an illustrative review board.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Responsive frontend"],
+    status: "Personal demonstration",
+    demo: "https://web864.github.io/Portfolio-Website/signalroom.html",
+    demoLabel: "View demo",
+  },
+  {
     id: 4,
     title: "Little Genius Adventure",
     description:
