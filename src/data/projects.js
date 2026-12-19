@@ -69,7 +69,7 @@ const projects = [
       "Web app for managing products, orders, customers, expenses and pricing, with a simple business dashboard.",
     tags: ["React", "Laravel", "PostgreSQL"],
     status: "In development",
-    demo: "https://small-businessCommand-center-1enijh.v2.appdeploy.ai/#Customers",
+    demo: "https://small-business-command-center-1enijh.v2.appdeploy.ai/",
     demoLabel: "Live",
     github: "https://github.com/Web864/Small-Business-Command-Center",
   },
