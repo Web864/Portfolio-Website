@@ -61,3 +61,77 @@ const notFound = render(template, {
 fs.writeFileSync(path.join(buildDir, '404.html'), notFound);
 
 console.log(`prerender-routes: wrote ${routes.length} route pages + 404.html in ${buildDir}`);
+
+// The original one-page CV is a flattened image. Add selectable link labels
+// and PDF link annotations to the published copy without re-encoding the page.
+// Only this exact PDF has these coordinates and object numbers. Any new CV
+// passes through unchanged, so this function can be removed when it is replaced.
+function linkResume(file) {
+  if (!fs.existsSync(file)) return;
+  const pdf = fs.readFileSync(file);
+  const digest = require('crypto').createHash('sha256').update(pdf).digest('hex');
+  if (digest !== '263ac7912e76c67b15c115bfe555ba07b5e3d4ebd564ff73f02e544bcf41247f') return;
+
+  const github = 'github.com/Web864';
+  const nutrition = 'nutriai-cyan.vercel.app';
+  const learning = 'little-genius-adventure-2213to.v2.appdeploy.ai';
+  const business = 'small-business-command-center-1enijh.v2.appdeploy.ai';
+  const height = 841.5176;
+  const drawing = ['q'];
+  const annotations = [];
+  function link(url, x, top, right, bottom) {
+    const rect = [x, height - bottom, right, height - top].map(n => n.toFixed(2)).join(' ');
+    annotations.push(`<< /Type /Annot /Subtype /Link /Rect [${rect}] /Border [0 0 0] /A << /S /URI /URI (${url}) >> >>`);
+  }
+  function label(text, x, baseline, size, width) {
+    const y = (height - baseline).toFixed(2);
+    drawing.push(`BT /Bold ${size} Tf ${x} ${y} Td (${text}) Tj ET`);
+    drawing.push(`0.45 w ${x} ${y - 1.5} m ${x + width} ${y - 1.5} l S`);
+  }
+  drawing.push('0.93 0.95 0.97 rg 38 565.5 143 16 re f');
+  drawing.push('0.10 0.20 0.25 rg 0.10 0.20 0.25 RG');
+  label(github, 40, 270.8, 9.35, 88.3);
+  link('https://' + github, 16, 258, 131, 275);
+  link('https://www.linkedin.com/in/rabia-naz-frontend', 16, 230, 168, 253);
+  drawing.push('0.07 0.40 0.36 rg 0.07 0.40 0.36 RG');
+  label('Portfolio', 139, 270.8, 9.4, 38.6);
+  link(SITE_URL + '/', 136, 258, 181, 275);
+
+  // Coordinates in points, measured from the top-left of the original CV.
+  for (const [host, x, baseline, size, width, cover] of [
+    [nutrition, 289, 578.6, 9.75, 106.2, 111],
+    [learning, 288, 665.1, 9.8, 215.7, 226],
+    [business, 286, 750.4, 9.3, 247.6, 296],
+  ]) {
+    drawing.push(`0.95 0.955 0.965 rg ${x - 1} ${height - baseline - 4} ${cover} 14 re f`);
+    drawing.push('0.07 0.40 0.36 rg');
+    label(host, x, baseline, size, width);
+    link('https://' + host + '/', 247, baseline - 11, x + width + 2, baseline + 4);
+  }
+  drawing.push('Q');
+  const stream = drawing.join('\n') + '\n';
+  // PDF incremental update. Reuse the original catalog, page tree and image.
+  const additions = [
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>',
+    `<< /Length ${Buffer.byteLength(stream)} >>\nstream\n${stream}endstream`,
+    ...annotations,
+  ];
+  const refs = annotations.map((_, i) => `${i + 9} 0 R`).join(' ');
+  const page = `<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.44 ${height}]
+    /Resources << /XObject << /image 5 0 R >> /Font << /Bold 7 0 R >> >>
+    /Contents [2 0 R 8 0 R] /Annots [${refs}] >>`;
+  let update = '\n';
+  function writeObject(id, value) {
+    const offset = pdf.length + Buffer.byteLength(update);
+    update += `${id} 0 obj\n${value}\nendobj\n`;
+    return String(offset).padStart(10, '0') + ' 00000 n \n';
+  }
+  const pageRef = writeObject(1, page);
+  const entries = additions.map((value, i) => writeObject(i + 7, value)).join('');
+  const start = pdf.length + Buffer.byteLength(update);
+  update += `xref\n1 1\n${pageRef}7 ${additions.length}\n${entries}`;
+  update += `trailer\n<< /Size ${7 + additions.length} /Root 3 0 R /Prev 248790 >>\nstartxref\n${start}\n%%EOF\n`;
+  fs.appendFileSync(file, update);
+}
+
+linkResume(path.join(buildDir, 'resume.pdf'));
