@@ -5,6 +5,9 @@ import Reveal from '../components/Reveal';
 import Marquee from '../components/Marquee';
 import SectionTitle from '../components/SectionTitle';
 import ProjectGrid from '../components/ProjectGrid';
+import ProductGrid from '../components/products/ProductGrid';
+import ProductStats from '../components/products/ProductStats';
+import { PRODUCTS_INTRO } from './Products';
 import { Stagger, StaggerItem } from '../components/Stagger';
 import { SITE, publicPath } from '../config/site';
 
@@ -71,6 +74,21 @@ export default function Home() {
             </StaggerItem>
           ))}
         </Stagger>
+      </section>
+
+      <section aria-label="Products and ventures">
+        <Reveal>
+          <SectionTitle title="Products & Ventures" subtitle={PRODUCTS_INTRO} />
+        </Reveal>
+        <ProductStats />
+        <div className="mt-8">
+          <ProductGrid limit={3} />
+        </div>
+        <p className="mt-6">
+          <Link to="/products" className="font-medium text-primary-600 hover:underline dark:text-primary-400">
+            See all 8 products →
+          </Link>
+        </p>
       </section>
 
       <section>

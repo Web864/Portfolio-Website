@@ -1,0 +1,14 @@
+{
+  "_readme": "PRIVATE. Not served by the website (only /public is published). Copy to product-metrics.private.json (git-ignored) and fill in only figures you can verify. Never commit real revenue, user or customer data. Unknown values must stay 'Not verified', never 0.",
+  "updated": "2026-12-24",
+  "products": [
+    { "app": "NutriAI", "completionPercent": "Not verified", "registeredUsers": "Not verified", "revenue": "Not verified", "status": "Beta", "lastUpdated": "2026-12-01" },
+    { "app": "ProspectAI", "completionPercent": "Not verified", "registeredUsers": "Not verified", "revenue": "Not verified", "status": "Live", "lastUpdated": "2026-12-10" },
+    { "app": "ActionBell", "completionPercent": "Not verified", "registeredUsers": "Not verified", "revenue": "Not verified", "status": "In Development", "lastUpdated": "Not verified" },
+    { "app": "Little Genius Adventure", "completionPercent": "Not verified", "registeredUsers": "Not verified", "revenue": "Not verified", "status": "In Development", "lastUpdated": "2026-11-30" },
+    { "app": "Hunarloom", "completionPercent": "Not verified", "registeredUsers": "Not verified", "revenue": "Not verified", "status": "In Development", "lastUpdated": "2026-12-24" },
+    { "app": "CoParent Expense Manager", "completionPercent": "Not verified", "registeredUsers": "Not verified", "revenue": "Not verified", "status": "In Development", "lastUpdated": "2026-11-25" },
+    { "app": "Small Business Command Center", "completionPercent": "Not verified", "registeredUsers": "Not verified", "revenue": "Not verified", "status": "In Development", "lastUpdated": "2026-11-26" },
+    { "app": "Contenvra", "completionPercent": "Not verified", "registeredUsers": "Not verified", "revenue": "Not verified", "status": "In Development", "lastUpdated": "2026-11-30" }
+  ]
+}

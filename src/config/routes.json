@@ -10,6 +10,51 @@
     "description": "Figma-to-React and Tailwind implementation, business websites, SaaS dashboards and MVP frontends with API integration for startups and agencies."
   },
   {
+    "path": "/products",
+    "title": "Products & Ventures: 8 AI and SaaS Products | Rabia Naz",
+    "description": "Software products built by Rabia Naz: NutriAI, ProspectAI, ActionBell, Little Genius Adventure, Hunarloom, CoParent, SBCC and Contenvra, with verified status and case studies."
+  },
+  {
+    "path": "/products/nutriai",
+    "title": "NutriAI Case Study | Rabia Naz",
+    "description": "AI nutrition and fitness app that understands everyday regional food: meal analysis, food scanner, workouts and an AI coach."
+  },
+  {
+    "path": "/products/prospectai",
+    "title": "ProspectAI Case Study | Rabia Naz",
+    "description": "Website audit tool and Chrome extension for freelancers and agencies: opportunity score, findings and pitch suggestions."
+  },
+  {
+    "path": "/products/actionbell",
+    "title": "ActionBell Case Study | Rabia Naz",
+    "description": "ActionBell (formerly Private Life Inbox), a privacy-focused productivity app in development."
+  },
+  {
+    "path": "/products/little-genius-adventure",
+    "title": "Little Genius Adventure Case Study | Rabia Naz",
+    "description": "Preschool learning app for children, parents and schools with learning worlds, progress backup and school controls."
+  },
+  {
+    "path": "/products/hunarloom",
+    "title": "Hunarloom Case Study | Rabia Naz",
+    "description": "Owner dashboard for a tech studio and online academy: leads, projects, courses and website CMS built with Laravel and React."
+  },
+  {
+    "path": "/products/coparent",
+    "title": "CoParent Expense Manager Case Study | Rabia Naz",
+    "description": "Shared child-expense ledger for separated parents with invitations, verification and data export."
+  },
+  {
+    "path": "/products/sbcc",
+    "title": "Small Business Command Center Case Study | Rabia Naz",
+    "description": "React and Laravel business app for orders, products, customers, expenses and pricing."
+  },
+  {
+    "path": "/products/contenvra",
+    "title": "Contenvra Case Study | Rabia Naz",
+    "description": "AI content workspace for creators: Content Studio, video storyboards, structured visuals and brand kit."
+  },
+  {
     "path": "/projects",
     "title": "Projects: ProspectAI, NutriAI, Contenvra & More | Rabia Naz",
     "description": "Selected projects: ProspectAI, NutriAI, Contenvra, Little Genius Adventure and more, built with React, Next.js, Laravel and PostgreSQL."
